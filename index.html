@@ -1183,7 +1183,7 @@
 
         /* ===== SECTION BASE ===== */
         .gallery, .news, .contact { padding: var(--section-padding-y) var(--section-padding-x); max-width: var(--container-max); margin: 0 auto; }
-        .location, .events, .weekly-update { padding: var(--section-padding-y) var(--section-padding-x); background: rgba(255,255,255,0.02); }
+        .events, .weekly-update { padding: var(--section-padding-y) var(--section-padding-x); background: rgba(255,255,255,0.02); }
 
         .section-header { text-align: center; margin-bottom: clamp(1.5rem, 3.5vw, 2.75rem); }
         .section-tag { color: var(--primary-green); font-size: clamp(0.75rem, 2vw, 0.9rem); font-weight: 600; text-transform: uppercase; letter-spacing: clamp(1px, 0.3vw, 2px); margin-bottom: clamp(0.5rem, 1.5vw, 1rem); }
@@ -1595,15 +1595,536 @@
         }
 
         /* ===== LOCATION ===== */
-        .location-content { max-width: var(--content-max); margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
-        .location-info h2 { font-size: clamp(1.6rem, 4vw, 2.75rem); margin-bottom: clamp(1.5rem, 3vw, 2rem); font-weight: 700; letter-spacing: -1px; }
-        .location-details { display: flex; flex-direction: column; gap: clamp(1.5rem, 3vw, 2rem); }
+        .location {
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+            background-color: #0e100f;
+            color: #f5ecdc;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            padding: var(--section-padding-y) var(--section-padding-x);
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .location::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background:
+                radial-gradient(ellipse 65% 40% at 14% 48%, rgba(95, 194, 126, 0.13) 0%, rgba(95, 194, 126, 0.04) 44%, transparent 74%),
+                radial-gradient(ellipse 62% 44% at 52% 78%, rgba(217, 164, 65, 0.17) 0%, rgba(217, 164, 65, 0.06) 44%, transparent 74%);
+        }
+
+        @media (min-width: 1000px) {
+            .location::before {
+                background:
+                    radial-gradient(ellipse 46% 52% at 14% 92%, rgba(95, 194, 126, 0.14) 0%, rgba(95, 194, 126, 0.045) 44%, transparent 74%),
+                    radial-gradient(ellipse 44% 62% at 74% 48%, rgba(217, 164, 65, 0.18) 0%, rgba(217, 164, 65, 0.065) 44%, transparent 74%);
+            }
+        }
+
+        .byu-visit-inner {
+            position: relative;
+            z-index: 1;
+            max-width: var(--content-max);
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: clamp(2rem, 5vw, 5rem);
+            align-items: center;
+        }
+
+        @media (min-width: 1000px) {
+            .byu-visit-inner {
+                grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            }
+        }
+
+        .byu-visit-info {
+            min-width: 0;
+        }
+
+        .byu-visit-eyebrow-row {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .byu-visit-cross {
+            width: 1.25rem;
+            height: 1.25rem;
+            color: #d9a441;
+            flex-shrink: 0;
+            display: block;
+        }
+
+        .byu-visit-eyebrow-line {
+            width: clamp(2.4rem, 4vw, 3.25rem);
+            height: 1px;
+            background: rgba(217, 164, 65, 0.65);
+            flex-shrink: 0;
+        }
+
+        .byu-visit-eyebrow {
+            font-size: max(0.75rem, 12px);
+            font-weight: 600;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: #5fc27e;
+            line-height: 1.2;
+        }
+
+        .byu-visit-title {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: clamp(2.35rem, 4.8vw, 3.75rem);
+            font-weight: 600;
+            line-height: 1.08;
+            letter-spacing: 0.01em;
+            color: #f5ecdc;
+            text-align: left;
+            margin-bottom: 1.05rem;
+        }
+
+        .byu-visit-intro {
+            font-size: clamp(0.95rem, 1.35vw, 1.0625rem);
+            line-height: 1.68;
+            color: #aeb5b0;
+            max-width: 34rem;
+            margin-bottom: clamp(1.5rem, 3vw, 2.2rem);
+        }
+
+        .byu-visit-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+        }
+
+        .byu-visit-card {
+            display: grid;
+            grid-template-columns: auto minmax(0, 1fr) auto;
+            column-gap: clamp(0.75rem, 1.2vw, 1rem);
+            row-gap: 0.65rem;
+            align-items: center;
+            padding: clamp(0.95rem, 1.5vw, 1.15rem) clamp(0.95rem, 1.6vw, 1.25rem);
+            background: linear-gradient(180deg, rgba(25, 28, 26, 0.92) 0%, rgba(19, 21, 20, 0.96) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.085);
+            border-radius: 14px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .byu-visit-card:hover {
+            border-color: rgba(217, 164, 65, 0.28);
+            box-shadow: 0 16px 38px rgba(0, 0, 0, 0.4);
+        }
+
+        .byu-visit-card-icon {
+            grid-column: 1;
+            grid-row: 1;
+            align-self: start;
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: rgba(217, 164, 65, 0.055);
+            border: 1px solid rgba(217, 164, 65, 0.18);
+            color: #d9a441;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .byu-visit-icon {
+            width: 22px;
+            height: 22px;
+            display: block;
+            flex-shrink: 0;
+        }
+
+        .byu-visit-card-body {
+            grid-column: 2;
+            grid-row: 1;
+            min-width: 0;
+        }
+
+        .byu-visit-card-label {
+            display: block;
+            font-size: max(0.78rem, 12px);
+            font-weight: 500;
+            color: #9ba39e;
+            line-height: 1.3;
+            margin-bottom: 0.22rem;
+        }
+
+        .byu-visit-address {
+            font-style: normal;
+            font-size: max(0.92rem, 14px);
+            line-height: 1.5;
+            color: #f5ecdc;
+        }
+
+        .byu-visit-email {
+            display: inline-flex;
+            align-items: center;
+            min-height: 44px;
+            margin: -9px 0 -11px;
+            font-size: max(0.9rem, 14px);
+            font-weight: 500;
+            line-height: 1.4;
+            color: #5fc27e;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: color 0.2s ease;
+        }
+
+        .byu-visit-email:hover {
+            color: #82d99d;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .byu-visit-meeting-text {
+            font-size: max(0.9rem, 14px);
+            line-height: 1.5;
+            color: #f5ecdc;
+        }
+
+        .byu-visit-card-action {
+            grid-column: 3;
+            grid-row: 1;
+            justify-self: end;
+            flex-shrink: 0;
+        }
+
+        .byu-visit-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            min-height: 44px;
+            padding: 0.5rem clamp(0.75rem, 1.1vw, 0.95rem);
+            border-radius: 8px;
+            background: rgba(217, 164, 65, 0.045);
+            border: 1px solid rgba(217, 164, 65, 0.42);
+            color: #e2b251;
+            font-family: inherit;
+            font-size: max(0.84rem, 13px);
+            font-weight: 500;
+            line-height: 1.2;
+            text-decoration: none;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+        }
+
+        .byu-visit-btn:hover {
+            background: rgba(217, 164, 65, 0.13);
+            border-color: #e4b554;
+            color: #f5ecdc;
+        }
+
+        .byu-visit-btn-icon {
+            width: 16px;
+            height: 16px;
+            display: block;
+            flex-shrink: 0;
+        }
+
+        .byu-visit-copy-btn.byu-visit-is-copied {
+            background: rgba(95, 194, 126, 0.1);
+            border-color: rgba(95, 194, 126, 0.55);
+            color: #77d494;
+        }
+
+        .byu-visit-copy-label {
+            display: inline-grid;
+            align-items: center;
+            justify-items: center;
+        }
+
+        .byu-visit-copy-label::after {
+            content: 'Copied';
+            grid-area: 1 / 1;
+            visibility: hidden;
+            height: 0;
+            overflow: hidden;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .byu-visit-copy-label > span {
+            grid-area: 1 / 1;
+        }
+
+        .byu-visit-join-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            min-height: 44px;
+            padding: 0 0.25rem;
+            font-size: max(0.9rem, 14px);
+            font-weight: 600;
+            color: #5fc27e;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: color 0.2s ease;
+        }
+
+        .byu-visit-join-link:hover {
+            color: #82d99d;
+        }
+
+        .byu-visit-join-icon {
+            width: 16px;
+            height: 16px;
+            display: block;
+            flex-shrink: 0;
+            transition: transform 0.2s ease;
+        }
+
+        .byu-visit-join-link:hover .byu-visit-join-icon {
+            transform: translateX(3px);
+        }
+
+        .byu-visit-sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        /* Right column: photo + chip + overlapping map card */
+        .byu-visit-visual {
+            --visit-outset-x: clamp(0.625rem, 2vw, 1.75rem);
+            --visit-overlap-y: clamp(88px, 25vw, 155px);
+            position: relative;
+            width: 100%;
+            max-width: 560px;
+            margin: 0 auto;
+            min-width: 0;
+        }
+
+        @media (min-width: 1000px) {
+            .byu-visit-visual {
+                --visit-overlap-y: clamp(128px, 11.5vw, 205px);
+                max-width: none;
+                margin: 0;
+            }
+        }
+
+        .byu-visit-photo-frame {
+            position: relative;
+            margin-left: var(--visit-outset-x);
+            aspect-ratio: 12 / 13;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            overflow: hidden;
+            background: #141615;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+        }
+
+        .byu-visit-photo-frame::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            background: linear-gradient(
+                to top,
+                rgba(10, 12, 11, 0.8) 0%,
+                rgba(10, 12, 11, 0.34) 30%,
+                transparent 58%
+            );
+        }
+
+        .byu-visit-photo-frame::after {
+            content: '';
+            position: absolute;
+            inset: 14px;
+            z-index: 2;
+            border: 1px solid rgba(217, 164, 65, 0.62);
+            border-radius: 10px;
+            pointer-events: none;
+        }
+
+        .byu-visit-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: 50% 55%;
+            display: block;
+        }
+
+        .byu-visit-chip {
+            position: absolute;
+            left: 22px;
+            right: 22px;
+            bottom: calc(var(--visit-overlap-y) + 12px);
+            z-index: 3;
+            width: fit-content;
+            max-width: calc(100% - 44px);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.45rem 0.78rem;
+            border-radius: 8px;
+            background: rgba(14, 16, 15, 0.74);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #f5ecdc;
+            font-size: max(0.78rem, 12px);
+            font-weight: 500;
+            line-height: 1.35;
+            text-wrap: balance;
+        }
+
+        .byu-visit-chip-icon {
+            width: 15px;
+            height: 15px;
+            color: #d9a441;
+            flex-shrink: 0;
+            display: block;
+        }
+
+        .byu-visit-map-card {
+            position: relative;
+            z-index: 4;
+            width: min(100%, max(220px, calc((100% - var(--visit-outset-x)) * 0.52)));
+            margin-top: calc(-1 * var(--visit-overlap-y));
+            padding: 10px;
+            border-radius: 14px;
+            background: rgba(20, 22, 21, 0.96);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65);
+        }
+
+        .byu-visit-map-link {
+            display: block;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: #2a2c2b;
+            transition: border-color 0.2s ease;
+        }
+
+        .byu-visit-map-link:hover {
+            border-color: rgba(217, 164, 65, 0.45);
+        }
+
+        .byu-visit-map-img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.35s ease;
+        }
+
+        .byu-visit-map-link:hover .byu-visit-map-img {
+            transform: scale(1.02);
+        }
+
+        .byu-visit-map-meta {
+            padding: 9px 2px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .byu-visit-map-city {
+            display: block;
+            font-size: max(0.8125rem, 13px);
+            font-weight: 500;
+            line-height: 1.3;
+            color: #b7bdb8;
+        }
+
+        .byu-visit-map-attrib {
+            display: inline-flex;
+            align-items: center;
+            min-height: 44px;
+            margin: -10px 0 -10px;
+            font-size: 12px;
+            line-height: 1.3;
+            color: #98a29c;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .byu-visit-map-attrib:hover {
+            color: #e2b251;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+
+        .location :is(a, button):focus-visible {
+            outline: 2px solid #e4b554;
+            outline-offset: 3px;
+        }
+
+        @media (max-width: 560px) {
+            .byu-visit-card {
+                grid-template-columns: auto minmax(0, 1fr);
+                padding: 0.95rem 0.95rem;
+                column-gap: 0.8rem;
+            }
+
+            .byu-visit-card-action {
+                grid-column: 2;
+                grid-row: 2;
+                justify-self: start;
+            }
+
+            .byu-visit-join-link {
+                padding-left: 0;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .byu-visit-card-icon {
+                width: 40px;
+                height: 40px;
+            }
+
+            .byu-visit-photo-frame::after {
+                inset: 10px;
+                border-radius: 8px;
+            }
+
+            .byu-visit-chip {
+                left: 16px;
+                right: 16px;
+                max-width: calc(100% - 32px);
+                padding: 0.4rem 0.65rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .byu-visit-card,
+            .byu-visit-btn,
+            .byu-visit-email,
+            .byu-visit-join-link,
+            .byu-visit-join-icon,
+            .byu-visit-map-link,
+            .byu-visit-map-img,
+            .byu-visit-map-attrib {
+                transition: none !important;
+                transform: none !important;
+            }
+        }
+
         .detail-item { display: flex; gap: clamp(1rem, 2vw, 1.5rem); align-items: flex-start; }
         .detail-icon { width: clamp(40px, 8vw, 50px); height: clamp(40px, 8vw, 50px); background: rgba(90,147,103,0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: clamp(1.2rem, 3vw, 1.5rem); flex-shrink: 0; }
         .detail-text h4 { font-size: clamp(1rem, 2vw, 1.1rem); margin-bottom: 0.5rem; font-weight: 600; }
         .detail-text p { color: var(--gray-text); font-size: clamp(0.9rem, 2vw, 1rem); }
-        .map-container { border-radius: 12px; height: clamp(220px, 28vw, 25rem); overflow: hidden; border: 1px solid rgba(255,255,255,0.05); }
-        .map-container img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
         /* ===== GALLERY ===== */
         .gallery-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(0.6rem, 1.4vw, 1.25rem); margin-top: clamp(1.5rem, 3vw, 2.5rem); }
@@ -3070,28 +3591,109 @@
 
     <!-- Location -->
     <section id="location" class="location">
-        <div class="location-content">
-            <div class="location-info fade-in">
-                <h2>Visit Us</h2>
-                <div class="location-details">
-                    <div class="detail-item">
-                        <div class="detail-icon">📍</div>
-                        <div class="detail-text">
-                            <h4>Address</h4>
-                            <p>Oberer Hengsbacher Weg 16<br>57080 Siegen<br>Germany</p>
+        <div class="byu-visit-inner">
+            <div class="byu-visit-info fade-in">
+                <div class="byu-visit-eyebrow-row">
+                    <svg class="byu-visit-cross" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                        <path d="M12 3v18M7.5 8.5h9"/>
+                    </svg>
+                    <span class="byu-visit-eyebrow-line" aria-hidden="true"></span>
+                    <p class="byu-visit-eyebrow">Come and see</p>
+                </div>
+                <h2 class="byu-visit-title">Visit Us</h2>
+                <p class="byu-visit-intro">Our doors are open. Whether it is your first visit or you have been with us for years, you are warmly welcome.</p>
+
+                <div class="byu-visit-cards">
+                    <div class="byu-visit-card">
+                        <div class="byu-visit-card-icon" aria-hidden="true">
+                            <svg class="byu-visit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11z"/>
+                                <circle cx="12" cy="10" r="2.25"/>
+                            </svg>
+                        </div>
+                        <div class="byu-visit-card-body">
+                            <span class="byu-visit-card-label">Address</span>
+                            <address class="byu-visit-address">
+                                Oberer Hengsbacher Weg 16<br>
+                                57080 Siegen<br>
+                                Germany
+                            </address>
+                        </div>
+                        <div class="byu-visit-card-action">
+                            <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Oberer+Hengsbacher+Weg+16%2C+57080+Siegen%2C+Germany" target="_blank" rel="noopener noreferrer" class="byu-visit-btn">
+                                <svg class="byu-visit-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                    <path d="M3.5 11.2L20.5 3.5l-7.7 17-2.2-7.1-7.1-2.2z"/>
+                                </svg>
+                                <span>Get directions</span>
+                            </a>
                         </div>
                     </div>
-                    <div class="detail-item">
-                        <div class="detail-icon">📧</div>
-                        <div class="detail-text">
-                            <h4>Email Us</h4>
-                            <p><a href="mailto:byuforchrist@gmail.com" style="color:var(--primary-green);text-decoration:none;">byuforchrist@gmail.com</a></p>
+
+                    <div class="byu-visit-card">
+                        <div class="byu-visit-card-icon" aria-hidden="true">
+                            <svg class="byu-visit-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                <use href="#byu-ic-mail"></use>
+                            </svg>
+                        </div>
+                        <div class="byu-visit-card-body">
+                            <span class="byu-visit-card-label">Email us</span>
+                            <a href="mailto:byuforchrist@gmail.com" class="byu-visit-email" data-byu-visit-email>byuforchrist@gmail.com</a>
+                        </div>
+                        <div class="byu-visit-card-action">
+                            <button type="button" class="byu-visit-btn byu-visit-copy-btn" data-byu-visit-copy aria-label="Copy email address">
+                                <svg class="byu-visit-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                    <rect x="9" y="9" width="11" height="11" rx="2"/>
+                                    <path d="M5 15H4.5A2 2 0 0 1 2.5 13V4.5a2 2 0 0 1 2-2H13a2 2 0 0 1 2 2V5"/>
+                                </svg>
+                                <span class="byu-visit-copy-label"><span data-byu-visit-copy-label>Copy</span></span>
+                            </button>
+                            <span class="byu-visit-sr-only" role="status" aria-live="polite" data-byu-visit-status></span>
+                        </div>
+                    </div>
+
+                    <div class="byu-visit-card">
+                        <div class="byu-visit-card-icon" aria-hidden="true">
+                            <svg class="byu-visit-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                <use href="#byu-ic-video"></use>
+                            </svg>
+                        </div>
+                        <div class="byu-visit-card-body">
+                            <span class="byu-visit-card-label">Friday meetings</span>
+                            <p class="byu-visit-meeting-text">Every Friday &middot; 8:30 PM (German time) &middot; online on Zoom</p>
+                        </div>
+                        <div class="byu-visit-card-action">
+                            <a href="https://us06web.zoom.us/j/85421151544?pwd=TjNYd080NitrRWhwOWdwUTN1c2kyQT09" target="_blank" rel="noopener noreferrer" class="byu-visit-join-link" aria-label="Join the Friday meeting on Zoom">
+                                <span>Join</span>
+                                <svg class="byu-visit-join-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                    <use href="#byu-ic-arrow-right"></use>
+                                </svg>
+                            </a>
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="map-container fade-in">
-                <img src="img/location-574.webp" width="574" height="1020" loading="lazy" decoding="async" alt="Bethel Indian Pentecostal Church Location Germany Siegen">
+
+            <div class="byu-visit-visual fade-in">
+                <div class="byu-visit-photo-frame">
+                    <img class="byu-visit-photo" src="img/location-574.webp" width="574" height="1020" loading="lazy" decoding="async" alt="Bell tower and entrance of the church building in Siegen at sunset">
+                    <div class="byu-visit-chip">
+                        <svg class="byu-visit-chip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                            <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11z"/>
+                            <circle cx="12" cy="10" r="2.25"/>
+                        </svg>
+                        <span>Bethel International Pentecostal Church &middot; Siegen</span>
+                    </div>
+                </div>
+
+                <div class="byu-visit-map-card">
+                    <a class="byu-visit-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Oberer+Hengsbacher+Weg+16%2C+57080+Siegen%2C+Germany" target="_blank" rel="noopener noreferrer" aria-label="Open the church location in Google Maps">
+                        <img class="byu-visit-map-img" src="img/visit-map.svg" width="640" height="320" loading="lazy" decoding="async" alt="">
+                    </a>
+                    <div class="byu-visit-map-meta">
+                        <span class="byu-visit-map-city">Siegen, Germany</span>
+                        <a class="byu-visit-map-attrib" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">&copy; OpenStreetMap contributors</a>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -3976,6 +4578,124 @@
                         textarea.setSelectionRange(end, end);
                     }
                 });
+            });
+        })();
+
+        // =====================================================
+        // BYU VISIT US COPY EMAIL
+        // =====================================================
+        (function () {
+            'use strict';
+
+            var copyBtn = document.querySelector('[data-byu-visit-copy]');
+            var copyLabel = document.querySelector('[data-byu-visit-copy-label]');
+            var emailEl = document.querySelector('[data-byu-visit-email]');
+            var statusEl = document.querySelector('[data-byu-visit-status]');
+            if (!copyBtn || !copyLabel || !emailEl) return;
+
+            var defaultLabel = copyLabel.textContent;
+            var emailText = (emailEl.textContent || 'byuforchrist@gmail.com').trim();
+            var resetTimer = null;
+            var statusTimer = null;
+
+            function announce(message) {
+                if (!statusEl) return;
+                if (statusTimer) {
+                    clearTimeout(statusTimer);
+                    statusTimer = null;
+                }
+                if (statusEl.textContent === message) {
+                    statusEl.textContent = '';
+                    statusTimer = setTimeout(function () {
+                        statusEl.textContent = message;
+                        statusTimer = null;
+                    }, 30);
+                } else {
+                    statusEl.textContent = message;
+                }
+            }
+
+            function fallbackCopy(text) {
+                var ta = document.createElement('textarea');
+                ta.value = text;
+                ta.setAttribute('readonly', '');
+                ta.style.position = 'fixed';
+                ta.style.top = '0';
+                ta.style.left = '-9999px';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                var ok = false;
+                try {
+                    ta.focus();
+                    ta.select();
+                    ta.setSelectionRange(0, text.length);
+                    ok = document.execCommand('copy');
+                } catch (_) {
+                    ok = false;
+                }
+                document.body.removeChild(ta);
+                if (ok) {
+                    try {
+                        copyBtn.focus({ preventScroll: true });
+                    } catch (_) {
+                        copyBtn.focus();
+                    }
+                }
+                return ok;
+            }
+
+            function selectEmail() {
+                try {
+                    var range = document.createRange();
+                    range.selectNodeContents(emailEl);
+                    var sel = window.getSelection();
+                    if (sel) {
+                        sel.removeAllRanges();
+                        sel.addRange(range);
+                    }
+                } catch (_) {
+                    // ignore selection errors
+                }
+            }
+
+            function onSuccess() {
+                if (resetTimer) clearTimeout(resetTimer);
+                copyLabel.textContent = 'Copied';
+                copyBtn.classList.add('byu-visit-is-copied');
+                announce('Email address copied');
+                resetTimer = setTimeout(function () {
+                    copyLabel.textContent = defaultLabel;
+                    copyBtn.classList.remove('byu-visit-is-copied');
+                    if (statusEl) statusEl.textContent = '';
+                    resetTimer = null;
+                }, 2000);
+            }
+
+            function onFailure() {
+                if (resetTimer) {
+                    clearTimeout(resetTimer);
+                    resetTimer = null;
+                }
+                copyLabel.textContent = defaultLabel;
+                copyBtn.classList.remove('byu-visit-is-copied');
+                selectEmail();
+                announce('Press Ctrl+C to copy');
+            }
+
+            copyBtn.addEventListener('click', function () {
+                if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+                    navigator.clipboard.writeText(emailText).then(
+                        onSuccess,
+                        function () {
+                            if (fallbackCopy(emailText)) onSuccess();
+                            else onFailure();
+                        }
+                    );
+                } else if (fallbackCopy(emailText)) {
+                    onSuccess();
+                } else {
+                    onFailure();
+                }
             });
         })();
     </script>
