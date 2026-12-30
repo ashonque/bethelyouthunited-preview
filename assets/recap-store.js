@@ -624,12 +624,6 @@
                 throw err;
             }
         },
-        list: async function () {
-            return (await github(TEAM + 'git/trees/' + teamBranch('') + '?recursive=1&t=' + Date.now())).tree;
-        },
-        blob: async function (sha) {
-            return parseTeam((await github(TEAM + 'git/blobs/' + sha)).content);
-        },
         write: async function (path, value, sha, leaving) {
             var body = teamBody(path, sha);
             body.content = toBase64(JSON.stringify(value) + '\n');
@@ -640,11 +634,10 @@
         }
     };
 
-    /* 'read', 'write', 'admin' or 'none'. The owner always stays an admin. */
+    /* 'read', 'write' or 'none', as chosen on the control page; without a choice it is 'write'. */
     function roleOf(access, check) {
-        if (check === ID_CHECK.hashes[0]) return 'admin';
         var entry = access.people && access.people[check];
-        return entry && ['read', 'write', 'admin', 'none'].indexOf(entry.role) !== -1 ? entry.role : 'write';
+        return entry && (entry.role === 'read' || entry.role === 'none') ? entry.role : 'write';
     }
 
     function invalid(errors) {
@@ -843,16 +836,6 @@
                 return save(key);
             },
 
-            /* For the control page: [date, time, name, result, time spent], newest first */
-            read: async function () {
-                var text = fromBase64((await ask(key, 'GET')).content);
-                return text.split('\n').filter(function (l) { return /^\| \d{4}-/.test(l); }).map(function (l) {
-                    return l.replace(/ <!--.*?-->/, '').split('|').slice(1, 6).map(function (cell) {
-                        return cell.trim().replace(/&#(\d+);/g, function (all, code) { return String.fromCodePoint(code); });
-                    });
-                });
-            },
-
             /* The key stopped working: the row waits for the next login. */
             lost: stop,
 
@@ -923,7 +906,7 @@
            change needs the version (sha) it is based on, so if two people try at the same moment, GitHub refuses
            the second one. */
         team: team,
-        /* Check values of all ID numbers; the first one is the owner. */
+        /* Check values of all ID numbers */
         people: ID_CHECK.hashes.slice(),
         roleOf: roleOf,
 

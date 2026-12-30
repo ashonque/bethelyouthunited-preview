@@ -466,14 +466,14 @@
         /* The other pages noticed that the key stopped working. */
         document.addEventListener('byu-login-lost', handleSessionLoss);
 
-        /* An admin ended this login. */
+        /* The site owner ended this login on the control page. */
         document.addEventListener('byu-logged-out', function (e) {
             if (editorView.hidden) return;
             if (hasUnsavedText) saveDraft();
             preserveDraftOnRelogin = true;
             window.EditLock.leave();
             window.Team.leave();
-            window.LoginLog.end('Logged in, then logged out by an admin').catch(function () {});
+            window.LoginLog.end('Logged in, then logged out by the site owner').catch(function () {});
             store.signOut();
             showLoginView(e.detail.message);
         });

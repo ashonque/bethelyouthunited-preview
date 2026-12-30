@@ -256,7 +256,7 @@
     setInterval(check, LOOK_MS);
     document.addEventListener('visibilitychange', function () { if (!document.hidden) check(); });
 
-    /* An admin changed the right of this person. */
+    /* The site owner changed the right of this person. */
     document.addEventListener('byu-role', function () {
         if (!active) return;
         draw();
