@@ -23,7 +23,7 @@
     <link rel="shortcut icon" href="../favicon.ico">
 
     <link rel="stylesheet" href="../assets/recap.css?v=14">
-    <link rel="stylesheet" href="../assets/editor.css?v=3">
+    <link rel="stylesheet" href="../assets/editor.css?v=4">
 </head>
 <body class="rcp-body ed-body">
     <!-- Icons, used as <use href="#i-..."> -->
@@ -180,10 +180,11 @@
                 <button id="tab-weekly" type="button" class="ed-nav-item" data-panel="weekly"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#i-week"/></svg><span>This Week</span><span id="badge-weekly" class="ed-nav-dot" hidden><span class="rcp-sr-only">Unsaved changes</span></span></button>
                 <button id="tab-calendar" type="button" class="ed-nav-item" data-panel="calendar"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg><span>Calendar</span><span id="badge-calendar" class="ed-nav-count" hidden></span></button>
                 <button id="tab-gallery" type="button" class="ed-nav-item" disabled><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#i-image"/></svg><span>Gallery</span><span class="ed-nav-soon">Soon</span></button>
+                <button id="tab-control" type="button" class="ed-nav-item" data-panel="control" hidden><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg><span>Editor control</span></button>
             </nav>
             <div class="ed-user">
                 <span id="user-initial" class="ed-avatar" aria-hidden="true"></span>
-                <div class="ed-user-text"><strong id="user-name"></strong><span>Editor</span></div>
+                <div class="ed-user-text"><strong id="user-name"></strong><span id="user-role">Editor</span></div>
                 <button id="logout-btn" type="button" class="ed-btn ed-logout"><svg class="ed-icon" aria-hidden="true" focusable="false"><use href="#i-logout"/></svg><span>Log out</span></button>
             </div>
         </aside>
@@ -519,6 +520,38 @@
                         </div>
                     </div>
                 </section>
+
+                <!-- Editor control: admins only, filled by team.js -->
+                <section id="panel-control" class="ed-panel" aria-labelledby="control-heading" hidden>
+                    <div class="ed-head"><div>
+                        <h1 id="control-heading" class="ed-title" tabindex="-1">Editor control</h1>
+                        <p class="ed-lead">See who is logged in, decide who may do what, and log people out. Only admins see this page.</p>
+                    </div></div>
+                    <div id="control-error" class="ed-alert" role="alert" hidden></div>
+
+                    <div class="ed-grid">
+                        <section class="ed-card ed-team" aria-labelledby="control-online-heading">
+                            <div class="ed-team-head"><h2 id="control-online-heading" class="ed-card-title">Logged in now</h2><span id="control-count" class="ed-count"></span></div>
+                            <div id="control-online"></div>
+                        </section>
+
+                        <section class="ed-card ed-team" aria-labelledby="control-people-heading">
+                            <div class="ed-team-head"><h2 id="control-people-heading" class="ed-card-title">Rights</h2></div>
+                            <div id="control-people"></div>
+                            <ul class="ed-team-help">
+                                <li><strong>Read</strong> can log in and look at everything.</li>
+                                <li><strong>Write</strong> can also edit.</li>
+                                <li><strong>Admin</strong> can also open this page.</li>
+                                <li><strong>No access</strong> cannot log in and is logged out.</li>
+                            </ul>
+                        </section>
+                    </div>
+
+                    <section class="ed-card ed-team ed-team--log" aria-labelledby="control-log-heading">
+                        <div class="ed-team-head"><h2 id="control-log-heading" class="ed-card-title">Login history</h2><span class="ed-person-note">The last 50, German time</span></div>
+                        <div id="control-log" class="ed-log-scroll" tabindex="0" role="region" aria-labelledby="control-log-heading"></div>
+                    </section>
+                </section>
             </main>
         </div>
 
@@ -527,6 +560,7 @@
             <div id="editor-status" class="ed-toast" role="status" hidden></div>
             <div id="weekly-status" class="ed-toast" role="status" hidden></div>
             <div id="cal-status" class="ed-toast" role="status" hidden></div>
+            <div id="control-status" class="ed-toast" role="status" hidden></div>
         </div>
     </div>
 
@@ -600,11 +634,12 @@
     <!-- PREVIEW ONLY: never copy to the live site -->
     <div role="note" class="rcp-preview-badge">PREVIEW &ndash; not the live site</div>
 
-    <script src="../assets/recap-store.js?v=15"></script>
+    <script src="../assets/recap-store.js?v=16"></script>
     <script src="../assets/recap-page.js?v=14"></script>
-    <script src="../assets/editor-shell.js?v=1"></script>
-    <script src="../assets/edit-lock.js?v=1"></script>
-    <script src="../assets/recap-editor.js?v=16"></script>
+    <script src="../assets/editor-shell.js?v=2"></script>
+    <script src="../assets/edit-lock.js?v=2"></script>
+    <script src="../assets/team.js?v=1"></script>
+    <script src="../assets/recap-editor.js?v=17"></script>
     <script src="../assets/calendar-editor.js?v=5"></script>
     <script src="../assets/weekly-editor.js?v=3"></script>
 </body>

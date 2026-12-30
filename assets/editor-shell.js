@@ -12,7 +12,8 @@
         overview: { name: 'Overview', site: '../index.html' },
         recap: { name: 'Friday Recap', site: '../friday-recap/' },
         weekly: { name: 'This Week', site: '../index.html#weekly' },
-        calendar: { name: 'Calendar', site: '../index.html#byu-calendar' }
+        calendar: { name: 'Calendar', site: '../index.html#byu-calendar' },
+        control: { name: 'Editor control', site: '../index.html' }     /* admins only, see team.js */
     };
 
     function make(tag, className, text) {
@@ -186,6 +187,8 @@
     }
 
     function show(name, moveFocus) {
+        var asked = name;
+        if (name === 'control' && byId('tab-control').hidden) name = 'overview';
         Object.keys(PANELS).forEach(function (key) {
             var tab = byId('tab-' + key);
             byId('panel-' + key).hidden = key !== name;
@@ -194,10 +197,11 @@
         });
         byId('crumb').textContent = PANELS[name].name;
         byId('view-live').href = PANELS[name].site;
-        if (panelInAddress() !== name) history.replaceState(null, '', '#' + name);
+        if (panelInAddress() !== asked) history.replaceState(null, '', '#' + asked);
         window.scrollTo(0, 0);
         byId('tab-' + name).scrollIntoView({ block: 'nearest', inline: 'nearest' });
         if (moveFocus) byId('panel-' + name).querySelector('h1').focus({ preventScroll: true });
+        document.dispatchEvent(new CustomEvent('byu-panel'));
     }
 
     document.querySelectorAll('[data-panel]').forEach(function (tab) {
